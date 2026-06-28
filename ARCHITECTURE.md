@@ -13,10 +13,11 @@ This document explains the key architectural decisions in the Customer Spending 
 
 ```
 DashboardPage
-  ├── useTransactions()        → React Query → getTransactions() → constants
+  ├── useTransactions()         → React Query → getTransactions() → constants
+  ├── useTransactionById()      → React Query → getTransactionById() → constants
   ├── useFilteredTransactions() → filterTransactions() (pure util)
-  ├── useDashboard()           → dashboardMetrics() (pure util)
-  └── local filter state       → useState in DashboardPage
+  ├── useDashboard()            → dashboardMetrics() (pure util)
+  └── local filter state        → useState in DashboardPage
 ```
 
 The UI never imports `constants/` directly. Components and hooks depend on `services/` and `utils/` instead.
@@ -29,9 +30,11 @@ Even with local mock data, transaction fetching uses TanStack Query:
 - Retry and cache behavior match a real API integration
 - Swapping to `fetch('/api/transactions')` only requires changing `services/transactions.ts`
 
-## Why Redux for Auth Only?
+## Redux State
 
-Authentication is global client state that affects routing and the app header. Redux Toolkit keeps this explicit and easy to test.
+| Slice | Purpose |
+|-------|---------|
+| `auth` | Login session, routing guards, header user display |
 
 Transaction data is not stored in Redux because it is server state — React Query is the right tool for that job.
 
@@ -41,10 +44,21 @@ Dashboard filters are ephemeral UI state owned by `DashboardPage`. They do not n
 
 | Layer | Responsibility | Example |
 |-------|----------------|---------|
-| `services/` | Async boundary, simulates network delay | `getTransactions()`, `login()` |
+| `services/` | Async boundary, simulates network delay | `getTransactions()`, `getTransactionById()`, `login()` |
 | `utils/` | Pure, synchronous logic | `filterTransactions()`, `dashboardMetrics()` |
 
 This split keeps business rules testable without mocking React or network layers.
+
+## Charts and Filter Synchronisation
+
+Charts and the transaction table share the same filtered dataset:
+
+1. `DashboardPage` holds filter state
+2. `useFilteredTransactions` applies `filterTransactions()`
+3. `useDashboard` computes metrics from filtered transactions
+4. Chart interactions (pie legend, merchant bar click) update filter state
+
+Global search in the header updates `filters.globalSearch` and matches merchant, category, reference, and description.
 
 ## Swapping Mock Data for an API
 
@@ -60,21 +74,11 @@ export async function getTransactions(): Promise<Transaction[]> {
 
 2. No changes needed in `useTransactions`, `DashboardPage`, or chart/table components.
 
-## SOLID Where It Helps
+## Error Handling
 
-This project avoids over-engineering, but applies useful principles pragmatically:
-
-- **Single Responsibility** — `DashboardPage` composes children; filtering and metrics live in utils
-- **Open/Closed** — new sort fields are added to `sortTransactions()` without touching table UI
-- **Dependency Inversion** — hooks depend on `services/`, not `constants/`
-
-## Error States
-
-Shared components in `components/common/StateComponents.tsx` provide:
-
-- `LoadingState`
-- `ErrorState` with optional retry via `queryClient.invalidateQueries`
-- `EmptyState` for zero filter results
+- Shared `LoadingState`, `ErrorState`, and `EmptyState` in `components/common/StateComponents.tsx`
+- Route-level `ErrorBoundary` in `main.tsx` catches unexpected render errors
+- React Query retry (2 attempts with exponential backoff) in `providers.tsx`
 
 ## Testing Strategy
 
@@ -84,11 +88,12 @@ Shared components in `components/common/StateComponents.tsx` provide:
 | Hooks | Query integration and derived metrics |
 | Services | Async success and failure paths |
 | Utils | Filtering, sorting, calculations |
-| Redux | `authSlice` login/logout behavior |
+| Redux | `authSlice` behavior |
+| Integration | `DashboardPage` smoke test with mocked services |
 
 ## Folder Conventions
 
-- `features/` — route-level screens and feature-specific logic (auth slice, drawers)
+- `features/` — route-level screens and feature-specific logic (auth, drawers)
 - `components/` — reusable UI grouped by domain (dashboard, charts, layout)
 - `hooks/` — shared React hooks
 - `tests/` — mirrors production structure for discoverability

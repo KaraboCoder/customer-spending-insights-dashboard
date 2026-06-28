@@ -1,7 +1,8 @@
-import { MONTHLY_BUDGET } from '@/constants/dashboard'
 import type {
   CategorySpending,
   DashboardSummary,
+  IncomeExpenseComparison,
+  MerchantSpending,
   MonthlySpending,
 } from '@/types/dashboard'
 import type { Transaction, TransactionCategory } from '@/types/transaction'
@@ -22,6 +23,7 @@ export function calculateDashboardSummary(
   referenceDate = new Date(),
 ): DashboardSummary {
   const currentMonthPrefix = getCurrentMonthPrefix(referenceDate)
+
   const currentMonthTransactions = transactions.filter((transaction) =>
     transaction.date.startsWith(currentMonthPrefix),
   )
@@ -29,21 +31,16 @@ export function calculateDashboardSummary(
   const monthlyIncome = sumAmounts(
     currentMonthTransactions.filter((transaction) => transaction.amount > 0),
   )
-
   const monthlyExpenses = Math.abs(
     sumAmounts(
       currentMonthTransactions.filter((transaction) => transaction.amount < 0),
     ),
   )
 
-  const currentBalance = sumAmounts(transactions)
-  const remainingBudget = MONTHLY_BUDGET - monthlyExpenses
-
   return {
-    currentBalance,
     monthlyIncome,
     monthlyExpenses,
-    remainingBudget,
+    transactionsThisMonth: currentMonthTransactions.length,
   }
 }
 
@@ -88,10 +85,52 @@ export function calculateCategorySpending(
   }))
 }
 
+export function calculateIncomeVsExpenses(
+  transactions: Transaction[],
+): IncomeExpenseComparison[] {
+  const byMonth = new Map<string, { income: number; expenses: number }>()
+
+  transactions.forEach((transaction) => {
+    const month = formatMonth(transaction.date)
+    const current = byMonth.get(month) ?? { income: 0, expenses: 0 }
+    if (transaction.amount > 0) {
+      current.income += transaction.amount
+    } else {
+      current.expenses += Math.abs(transaction.amount)
+    }
+    byMonth.set(month, current)
+  })
+
+  return Array.from(byMonth.entries())
+    .map(([month, values]) => ({ month, ...values }))
+    .sort((a, b) => a.month.localeCompare(b.month))
+}
+
+export function calculateTopMerchants(
+  transactions: Transaction[],
+  limit = 8,
+): MerchantSpending[] {
+  const byMerchant = new Map<string, number>()
+
+  transactions
+    .filter((transaction) => transaction.amount < 0)
+    .forEach((transaction) => {
+      const current = byMerchant.get(transaction.merchant) ?? 0
+      byMerchant.set(transaction.merchant, current + Math.abs(transaction.amount))
+    })
+
+  return Array.from(byMerchant.entries())
+    .map(([merchant, amount]) => ({ merchant, amount }))
+    .sort((a, b) => b.amount - a.amount)
+    .slice(0, limit)
+}
+
 export function dashboardMetrics(transactions: Transaction[]) {
   return {
     summary: calculateDashboardSummary(transactions),
     monthlySpending: calculateMonthlySpending(transactions),
     categorySpending: calculateCategorySpending(transactions),
+    incomeVsExpenses: calculateIncomeVsExpenses(transactions),
+    topMerchants: calculateTopMerchants(transactions),
   }
 }

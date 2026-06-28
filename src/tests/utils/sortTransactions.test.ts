@@ -4,25 +4,25 @@ import { sortTransactions } from '@/utils/sortTransactions'
 const transactions = [
   {
     id: 'txn-001',
-    date: '2026-03-28',
+    date: '2026-06-30',
     merchant: 'Uber',
     category: 'Transport' as const,
-    amount: -24.5,
+    amount: -245.5,
     status: 'completed' as const,
-    description: 'Ride',
+    description: 'Ride to Sandton',
     paymentMethod: 'Credit Card',
-    reference: 'REF-001',
+    reference: 'REF-ZA-20260630-001',
   },
   {
     id: 'txn-002',
-    date: '2026-03-20',
-    merchant: 'Amazon',
+    date: '2026-06-28',
+    merchant: 'Takealot',
     category: 'Shopping' as const,
-    amount: -129.99,
+    amount: -1299.99,
     status: 'pending' as const,
-    description: 'Supplies',
+    description: 'Home office supplies',
     paymentMethod: 'Credit Card',
-    reference: 'REF-002',
+    reference: 'REF-ZA-20260628-002',
   },
 ]
 
@@ -35,11 +35,11 @@ describe('sortTransactions', () => {
 
   it('sorts by amount descending', () => {
     const result = sortTransactions(transactions, 'amount', 'desc')
-    expect(result[0].amount).toBe(-24.5)
+    expect(result[0].amount).toBe(-245.5)
   })
 
   it('sorts by merchant', () => {
     const result = sortTransactions(transactions, 'merchant', 'asc')
-    expect(result[0].merchant).toBe('Amazon')
+    expect(result[0].merchant).toBe('Takealot')
   })
 })

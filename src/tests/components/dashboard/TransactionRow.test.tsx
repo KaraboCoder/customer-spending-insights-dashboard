@@ -5,14 +5,14 @@ import { TransactionRow } from '@/components/dashboard/TransactionRow'
 
 const transaction = {
   id: 'txn-001',
-  date: '2026-03-28',
+  date: '2026-06-30',
   merchant: 'Uber',
   category: 'Transport' as const,
-  amount: -24.5,
+  amount: -245.5,
   status: 'completed' as const,
-  description: 'Ride',
+  description: 'Ride to Sandton',
   paymentMethod: 'Credit Card',
-  reference: 'REF-001',
+  reference: 'REF-ZA-20260630-001',
 }
 
 describe('TransactionRow', () => {

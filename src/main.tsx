@@ -6,12 +6,15 @@ import '@fontsource/roboto/500.css'
 import '@fontsource/roboto/700.css'
 import { AppRouter } from '@/app/router'
 import { Providers } from '@/app/providers'
+import { ErrorBoundary } from '@/components/common/ErrorBoundary'
 import './index.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <Providers>
-      <AppRouter />
-    </Providers>
+    <ErrorBoundary>
+      <Providers>
+        <AppRouter />
+      </Providers>
+    </ErrorBoundary>
   </StrictMode>,
 )

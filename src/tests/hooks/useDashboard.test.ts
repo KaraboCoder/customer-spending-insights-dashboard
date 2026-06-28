@@ -5,25 +5,25 @@ import { useDashboard } from '@/hooks/useDashboard'
 const transactions = [
   {
     id: 'txn-001',
-    date: '2026-06-28',
-    merchant: 'Whole Foods Market',
+    date: '2026-06-30',
+    merchant: 'Checkers',
     category: 'Food' as const,
-    amount: -100,
+    amount: -862.42,
     status: 'completed' as const,
-    description: 'Groceries',
+    description: 'Weekly groceries',
     paymentMethod: 'Debit Card',
-    reference: 'REF-001',
+    reference: 'REF-ZA-20260630-001',
   },
   {
     id: 'txn-002',
     date: '2026-06-20',
-    merchant: 'Acme Corp Payroll',
+    merchant: 'Standard Bank Payroll',
     category: 'Income' as const,
-    amount: 5000,
+    amount: 52000,
     status: 'completed' as const,
-    description: 'Salary',
+    description: 'Monthly salary',
     paymentMethod: 'Direct Deposit',
-    reference: 'REF-002',
+    reference: 'REF-ZA-20260620-002',
   },
 ]
 
@@ -31,8 +31,8 @@ describe('useDashboard', () => {
   it('returns dashboard metrics from transactions', () => {
     const { result } = renderHook(() => useDashboard(transactions))
 
-    expect(result.current?.summary.monthlyIncome).toBe(5000)
-    expect(result.current?.summary.monthlyExpenses).toBe(100)
+    expect(result.current?.summary.monthlyIncome).toBe(52000)
+    expect(result.current?.summary.monthlyExpenses).toBe(862.42)
     expect(result.current?.categorySpending).toHaveLength(1)
   })
 

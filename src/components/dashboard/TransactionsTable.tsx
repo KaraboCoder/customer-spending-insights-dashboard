@@ -85,7 +85,7 @@ export function TransactionsTable({
             <Table>
               <TableHead>
                 <TableRow>
-                  <TableCell sortDirection={sortField === 'date' ? sortDirection : false}>
+                  <TableCell scope="col" sortDirection={sortField === 'date' ? sortDirection : false}>
                     <TableSortLabel
                       active={sortField === 'date'}
                       direction={sortField === 'date' ? sortDirection : 'asc'}
@@ -94,7 +94,7 @@ export function TransactionsTable({
                       Date
                     </TableSortLabel>
                   </TableCell>
-                  <TableCell sortDirection={sortField === 'merchant' ? sortDirection : false}>
+                  <TableCell scope="col" sortDirection={sortField === 'merchant' ? sortDirection : false}>
                     <TableSortLabel
                       active={sortField === 'merchant'}
                       direction={sortField === 'merchant' ? sortDirection : 'asc'}
@@ -103,8 +103,8 @@ export function TransactionsTable({
                       Merchant
                     </TableSortLabel>
                   </TableCell>
-                  <TableCell>Category</TableCell>
-                  <TableCell sortDirection={sortField === 'amount' ? sortDirection : false}>
+                  <TableCell scope="col">Category</TableCell>
+                  <TableCell scope="col" sortDirection={sortField === 'amount' ? sortDirection : false}>
                     <TableSortLabel
                       active={sortField === 'amount'}
                       direction={sortField === 'amount' ? sortDirection : 'asc'}
@@ -113,7 +113,7 @@ export function TransactionsTable({
                       Amount
                     </TableSortLabel>
                   </TableCell>
-                  <TableCell>Status</TableCell>
+                  <TableCell scope="col">Status</TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>

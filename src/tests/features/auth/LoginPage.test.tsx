@@ -33,7 +33,7 @@ describe('LoginPage', () => {
     const user = userEvent.setup()
     renderLoginPage()
 
-    await user.type(screen.getByLabelText(/email/i), 'john.doe@example.com')
+    await user.type(screen.getByLabelText(/email/i), 'nomsa.dlamini@example.com')
     await user.type(screen.getByLabelText(/password/i), '123')
     await user.click(screen.getByRole('button', { name: /sign in/i }))
 
@@ -46,19 +46,19 @@ describe('LoginPage', () => {
     const user = userEvent.setup()
     const loginSpy = vi.spyOn(authService, 'login').mockResolvedValue({
       id: 'user-1',
-      name: 'John Doe',
-      email: 'john.doe@example.com',
+      name: 'Nomsa Dlamini',
+      email: 'nomsa.dlamini@example.com',
     })
 
     renderLoginPage()
 
-    await user.type(screen.getByLabelText(/email/i), 'john.doe@example.com')
+    await user.type(screen.getByLabelText(/email/i), 'nomsa.dlamini@example.com')
     await user.type(screen.getByLabelText(/password/i), 'password123')
     await user.click(screen.getByRole('button', { name: /sign in/i }))
 
     await waitFor(() => {
       expect(loginSpy).toHaveBeenCalledWith({
-        email: 'john.doe@example.com',
+        email: 'nomsa.dlamini@example.com',
         password: 'password123',
       })
     })
@@ -74,7 +74,7 @@ describe('LoginPage', () => {
 
     renderLoginPage()
 
-    await user.type(screen.getByLabelText(/email/i), 'john.doe@example.com')
+    await user.type(screen.getByLabelText(/email/i), 'nomsa.dlamini@example.com')
     await user.type(screen.getByLabelText(/password/i), 'wrongpassword')
     await user.click(screen.getByRole('button', { name: /sign in/i }))
 

@@ -1,10 +1,9 @@
 import type { TransactionCategory } from './transaction'
 
 export interface DashboardSummary {
-  currentBalance: number
   monthlyIncome: number
   monthlyExpenses: number
-  remainingBudget: number
+  transactionsThisMonth: number
 }
 
 export interface MonthlySpending {
@@ -17,11 +16,24 @@ export interface CategorySpending {
   amount: number
 }
 
+export interface IncomeExpenseComparison {
+  month: string
+  income: number
+  expenses: number
+}
+
+export interface MerchantSpending {
+  merchant: string
+  amount: number
+}
+
 export interface TransactionFilters {
   category: TransactionCategory | 'all'
   merchantSearch: string
   startDate: string
   endDate: string
+  transactionType: 'all' | 'income' | 'expense'
+  globalSearch: string
 }
 
 export const DEFAULT_FILTERS: TransactionFilters = {
@@ -29,4 +41,6 @@ export const DEFAULT_FILTERS: TransactionFilters = {
   merchantSearch: '',
   startDate: '',
   endDate: '',
+  transactionType: 'all',
+  globalSearch: '',
 }

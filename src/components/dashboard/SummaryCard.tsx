@@ -4,17 +4,28 @@ import { formatCurrency } from '@/utils/formatCurrency'
 
 interface SummaryCardProps {
   title: string
-  amount: number
+  amount?: number
+  count?: number
   icon: SvgIconComponent
   loading?: boolean
+  formatAsCurrency?: boolean
 }
 
 export function SummaryCard({
   title,
   amount,
+  count,
   icon: Icon,
   loading = false,
+  formatAsCurrency = true,
 }: SummaryCardProps) {
+  const displayValue =
+    count !== undefined
+      ? String(count)
+      : formatAsCurrency
+        ? formatCurrency(amount ?? 0)
+        : String(amount ?? 0)
+
   return (
     <Card>
       <CardContent>
@@ -26,7 +37,7 @@ export function SummaryCard({
           <Skeleton width="60%" height={40} />
         ) : (
           <Typography variant="h5" component="p">
-            {formatCurrency(amount)}
+            {displayValue}
           </Typography>
         )}
       </CardContent>

@@ -76,6 +76,9 @@ export function LoginPage() {
           <Typography color="text.secondary" sx={{ mb: 3 }}>
             Sign in to view your customer spending dashboard
           </Typography>
+          <Typography variant="caption" color="text.secondary" sx={{ mb: 2, display: 'block' }}>
+            Demo: nomsa.dlamini@example.com / password123
+          </Typography>
 
           {authError && (
             <Alert severity="error" sx={{ mb: 2 }}>

@@ -27,7 +27,7 @@ export function Filters({ filters, onChange }: FiltersProps) {
   }
 
   return (
-    <Paper sx={{ p: 3 }}>
+    <Paper sx={{ p: 3 }} component="section" aria-label="Transaction filters">
       <Typography variant="h6" gutterBottom>
         Filters
       </Typography>
@@ -38,7 +38,7 @@ export function Filters({ filters, onChange }: FiltersProps) {
           gridTemplateColumns: {
             xs: '1fr',
             sm: 'repeat(2, 1fr)',
-            md: 'repeat(4, 1fr)',
+            md: 'repeat(3, 1fr)',
           },
         }}
       >
@@ -67,6 +67,25 @@ export function Filters({ filters, onChange }: FiltersProps) {
           }
           fullWidth
         />
+
+        <FormControl fullWidth>
+          <InputLabel id="type-filter-label">Transaction Type</InputLabel>
+          <Select
+            labelId="type-filter-label"
+            label="Transaction Type"
+            value={filters.transactionType}
+            onChange={(event) =>
+              onChange({
+                ...filters,
+                transactionType: event.target.value as TransactionFilters['transactionType'],
+              })
+            }
+          >
+            <MenuItem value="all">All</MenuItem>
+            <MenuItem value="income">Income</MenuItem>
+            <MenuItem value="expense">Expense</MenuItem>
+          </Select>
+        </FormControl>
 
         <TextField
           label="Start Date"

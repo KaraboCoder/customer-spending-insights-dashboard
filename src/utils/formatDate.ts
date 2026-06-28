@@ -1,4 +1,4 @@
-const dateFormatter = new Intl.DateTimeFormat('en-US', {
+const dateFormatter = new Intl.DateTimeFormat('en-ZA', {
   year: 'numeric',
   month: 'short',
   day: 'numeric',
@@ -9,7 +9,7 @@ export function formatDate(date: string): string {
 }
 
 export function formatMonth(date: string): string {
-  return new Intl.DateTimeFormat('en-US', {
+  return new Intl.DateTimeFormat('en-ZA', {
     year: 'numeric',
     month: 'short',
   }).format(new Date(date))

@@ -3,7 +3,7 @@ import { formatDate, formatMonth } from '@/utils/formatDate'
 
 describe('formatDate', () => {
   it('formats a date string', () => {
-    expect(formatDate('2026-03-28')).toBe('Mar 28, 2026')
+    expect(formatDate('2026-03-28')).toBe('28 Mar 2026')
   })
 
   it('formats a month label', () => {

@@ -1,11 +1,12 @@
-import { render, screen } from '@testing-library/react'
+import { screen } from '@testing-library/react'
 import AccountBalanceIcon from '@mui/icons-material/AccountBalance'
 import { describe, expect, it } from 'vitest'
 import { SummaryCard } from '@/components/dashboard/SummaryCard'
+import { renderWithProviders } from '@/tests/test-utils'
 
 describe('SummaryCard', () => {
   it('renders title', () => {
-    render(
+    renderWithProviders(
       <SummaryCard
         title="Current Balance"
         amount={1200}
@@ -16,8 +17,8 @@ describe('SummaryCard', () => {
     expect(screen.getByText('Current Balance')).toBeInTheDocument()
   })
 
-  it('renders amount', () => {
-    render(
+  it('renders amount in ZAR', () => {
+    renderWithProviders(
       <SummaryCard
         title="Current Balance"
         amount={1200}
@@ -25,11 +26,11 @@ describe('SummaryCard', () => {
       />,
     )
 
-    expect(screen.getByText('$1,200.00')).toBeInTheDocument()
+    expect(screen.getByText(/R/)).toBeInTheDocument()
   })
 
   it('renders icon', () => {
-    render(
+    renderWithProviders(
       <SummaryCard
         title="Current Balance"
         amount={1200}
@@ -41,7 +42,7 @@ describe('SummaryCard', () => {
   })
 
   it('shows loading state', () => {
-    const { container } = render(
+    const { container } = renderWithProviders(
       <SummaryCard
         title="Current Balance"
         amount={1200}

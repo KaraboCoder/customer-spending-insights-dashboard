@@ -9,14 +9,14 @@ describe('useTransactions', () => {
     const mockTransactions = [
       {
         id: 'txn-001',
-        date: '2026-03-28',
-        merchant: 'Whole Foods Market',
+        date: '2026-06-30',
+        merchant: 'Checkers',
         category: 'Food' as const,
-        amount: -86.42,
+        amount: -862.42,
         status: 'completed' as const,
         description: 'Weekly groceries',
         paymentMethod: 'Debit Card',
-        reference: 'REF-001',
+        reference: 'REF-ZA-20260630-001',
       },
     ]
 

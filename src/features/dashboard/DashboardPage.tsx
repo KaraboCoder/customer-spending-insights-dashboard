@@ -2,7 +2,9 @@ import { Box, Typography } from '@mui/material'
 import { useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { CategoryPieChart } from '@/components/charts/CategoryPieChart'
+import { IncomeExpensesChart } from '@/components/charts/IncomeExpensesChart'
 import { MonthlySpendingChart } from '@/components/charts/MonthlySpendingChart'
+import { TopMerchantsChart } from '@/components/charts/TopMerchantsChart'
 import { Filters } from '@/components/dashboard/Filters'
 import { SummaryCards } from '@/components/dashboard/SummaryCards'
 import { TransactionsTable } from '@/components/dashboard/TransactionsTable'
@@ -12,13 +14,14 @@ import { useDashboard } from '@/hooks/useDashboard'
 import { useFilteredTransactions } from '@/hooks/useFilteredTransactions'
 import { useTransactions } from '@/hooks/useTransactions'
 import { DEFAULT_FILTERS } from '@/types/dashboard'
-import type { Transaction } from '@/types/transaction'
+import type { TransactionCategory } from '@/types/transaction'
 
 export function DashboardPage() {
   const queryClient = useQueryClient()
   const [filters, setFilters] = useState(DEFAULT_FILTERS)
-  const [selectedTransaction, setSelectedTransaction] =
-    useState<Transaction | null>(null)
+  const [selectedTransactionId, setSelectedTransactionId] = useState<string | null>(
+    null,
+  )
 
   const { data, isLoading, isError } = useTransactions()
   const filteredTransactions = useFilteredTransactions(data, filters)
@@ -28,14 +31,32 @@ export function DashboardPage() {
     void queryClient.invalidateQueries({ queryKey: ['transactions'] })
   }
 
+  const handleCategorySelect = (category: TransactionCategory) => {
+    setFilters((current) => ({ ...current, category }))
+  }
+
+  const handleMerchantSelect = (merchant: string) => {
+    setFilters((current) => ({ ...current, merchantSearch: merchant }))
+  }
+
   return (
-    <DashboardLayout>
-      <Typography variant="h4" gutterBottom>
+    <DashboardLayout
+      globalSearch={filters.globalSearch}
+      onGlobalSearchChange={(globalSearch) =>
+        setFilters((current) => ({ ...current, globalSearch }))
+      }
+    >
+      <Typography variant="h4" component="h1" gutterBottom>
         Customer Spending Dashboard
       </Typography>
 
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3, mt: 2 }}>
-        <SummaryCards summary={metrics?.summary ?? null} loading={isLoading} />
+        <SummaryCards
+          summary={metrics?.summary ?? null}
+          loading={isLoading}
+          error={isError}
+          onRetry={handleRetry}
+        />
 
         <Filters filters={filters} onChange={setFilters} />
 
@@ -57,6 +78,20 @@ export function DashboardPage() {
             loading={isLoading}
             error={isError}
             onRetry={handleRetry}
+            onCategorySelect={handleCategorySelect}
+          />
+          <IncomeExpensesChart
+            data={metrics?.incomeVsExpenses ?? []}
+            loading={isLoading}
+            error={isError}
+            onRetry={handleRetry}
+          />
+          <TopMerchantsChart
+            data={metrics?.topMerchants ?? []}
+            loading={isLoading}
+            error={isError}
+            onRetry={handleRetry}
+            onMerchantSelect={handleMerchantSelect}
           />
         </Box>
 
@@ -65,14 +100,14 @@ export function DashboardPage() {
           loading={isLoading}
           error={isError}
           onRetry={handleRetry}
-          onRowClick={setSelectedTransaction}
+          onRowClick={(transaction) => setSelectedTransactionId(transaction.id)}
         />
       </Box>
 
       <TransactionDrawer
-        open={Boolean(selectedTransaction)}
-        transaction={selectedTransaction}
-        onClose={() => setSelectedTransaction(null)}
+        open={Boolean(selectedTransactionId)}
+        transactionId={selectedTransactionId}
+        onClose={() => setSelectedTransactionId(null)}
       />
     </DashboardLayout>
   )

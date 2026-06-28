@@ -1,5 +1,6 @@
 import {
   Cell,
+  Legend,
   Pie,
   PieChart,
   ResponsiveContainer,
@@ -7,6 +8,7 @@ import {
 } from 'recharts'
 import { ChartContainer } from '@/components/charts/ChartContainer'
 import type { CategorySpending } from '@/types/dashboard'
+import type { TransactionCategory } from '@/types/transaction'
 import { formatCurrency } from '@/utils/formatCurrency'
 
 const COLORS = [
@@ -24,6 +26,11 @@ interface CategoryPieChartProps {
   loading?: boolean
   error?: boolean
   onRetry?: () => void
+  onCategorySelect?: (category: TransactionCategory) => void
+}
+
+function formatTooltip(value: unknown): string {
+  return formatCurrency(Number(value ?? 0))
 }
 
 export function CategoryPieChart({
@@ -31,6 +38,7 @@ export function CategoryPieChart({
   loading = false,
   error = false,
   onRetry,
+  onCategorySelect,
 }: CategoryPieChartProps) {
   return (
     <ChartContainer
@@ -41,7 +49,7 @@ export function CategoryPieChart({
       onRetry={onRetry}
     >
       <ResponsiveContainer width="100%" height={300}>
-        <PieChart>
+        <PieChart aria-label="Spending breakdown by category">
           <Pie
             data={data}
             dataKey="amount"
@@ -50,12 +58,30 @@ export function CategoryPieChart({
             cy="50%"
             outerRadius={100}
             label={({ category }) => category}
+            onClick={(_, index) => {
+              const category = data[index]?.category
+              if (category && onCategorySelect) {
+                onCategorySelect(category)
+              }
+            }}
           >
             {data.map((entry, index) => (
-              <Cell key={entry.category} fill={COLORS[index % COLORS.length]} />
+              <Cell
+                key={entry.category}
+                fill={COLORS[index % COLORS.length]}
+                cursor={onCategorySelect ? 'pointer' : 'default'}
+              />
             ))}
           </Pie>
-          <Tooltip formatter={(value: number) => formatCurrency(value)} />
+          <Tooltip formatter={formatTooltip} />
+          <Legend
+            onClick={(entry) => {
+              const category = entry.value as TransactionCategory
+              if (onCategorySelect) {
+                onCategorySelect(category)
+              }
+            }}
+          />
         </PieChart>
       </ResponsiveContainer>
     </ChartContainer>

@@ -1,18 +1,20 @@
 # Customer Spending Insights Dashboard
 
-A customer spending dashboard built with React, TypeScript, and Material UI. It demonstrates feature-based architecture, clear state boundaries, and testable components using local mock data.
+A customer spending dashboard built with React, TypeScript, and Material UI. It demonstrates feature-based architecture, clear state boundaries, and testable components using local mock data with a South African banking context.
 
 ## Overview
 
 The application includes two pages:
 
 - **Login** — authenticated access with form validation
-- **Dashboard** — summary cards, filters, charts, and a transactions table with detail drawer
+- **Dashboard** — summary cards, filters, charts, global search, and a transactions table with detail drawer
 
 Demo credentials:
 
-- Email: `john.doe@example.com`
+- Email: `nomsa.dlamini@example.com`
 - Password: `password123`
+
+Mock data uses South African merchants (Checkers, Takealot, Eskom, Vodacom, etc.) and ZAR currency formatting.
 
 ## Architecture
 
@@ -57,8 +59,8 @@ src/
 | State | Tool | Examples |
 |-------|------|----------|
 | Auth session | Redux | user, token, isAuthenticated |
-| Transaction data | React Query | `useTransactions` |
-| UI filters | Local state | category, merchant, date range |
+| Transaction data | React Query | `useTransactions`, `useTransactionById` |
+| UI filters | Local state | category, merchant, date range, amount, search |
 
 ## Running Locally
 
@@ -86,7 +88,7 @@ yarn test:run    # single run
 yarn test:coverage
 ```
 
-Tests cover components, hooks, services, utilities, and the auth slice.
+Tests cover components, hooks, services, utilities, Redux slices, and integration smoke tests.
 
 ## Future Improvements
 
@@ -94,4 +96,3 @@ Tests cover components, hooks, services, utilities, and the auth slice.
 - Persist auth session to `localStorage`
 - Add route-based code splitting
 - Add E2E tests with Playwright
-- Extract shared chart color tokens to theme

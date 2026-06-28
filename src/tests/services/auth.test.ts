@@ -6,13 +6,14 @@ describe('auth service', () => {
     vi.useFakeTimers()
 
     const promise = login({
-      email: 'john.doe@example.com',
+      email: 'nomsa.dlamini@example.com',
       password: 'password123',
     })
     await vi.advanceTimersByTimeAsync(300)
     const result = await promise
 
-    expect(result.email).toBe('john.doe@example.com')
+    expect(result.email).toBe('nomsa.dlamini@example.com')
+    expect(result.name).toBe('Nomsa Dlamini')
     vi.useRealTimers()
   })
 
@@ -20,7 +21,7 @@ describe('auth service', () => {
     vi.useFakeTimers()
 
     const promise = login({
-      email: 'john.doe@example.com',
+      email: 'nomsa.dlamini@example.com',
       password: 'wrong',
     })
     const assertion = expect(promise).rejects.toThrow('Invalid email or password')

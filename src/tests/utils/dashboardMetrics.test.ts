@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import {
   calculateDashboardSummary,
+  calculateIncomeVsExpenses,
   calculateMonthlySpending,
+  calculateTopMerchants,
   dashboardMetrics,
 } from '@/utils/dashboardMetrics'
 
@@ -15,29 +17,29 @@ const transactions = [
     status: 'completed' as const,
     description: 'Ride',
     paymentMethod: 'Credit Card',
-    reference: 'REF-001',
+    reference: 'REF-ZA-001',
   },
   {
     id: 'txn-002',
     date: '2026-03-20',
-    merchant: 'Acme Corp Payroll',
+    merchant: 'Standard Bank Payroll',
     category: 'Income' as const,
-    amount: 5000,
+    amount: 50000,
     status: 'completed' as const,
     description: 'Salary',
     paymentMethod: 'Direct Deposit',
-    reference: 'REF-002',
+    reference: 'REF-ZA-002',
   },
   {
     id: 'txn-003',
     date: '2026-02-15',
-    merchant: 'Netflix',
+    merchant: 'Showmax',
     category: 'Entertainment' as const,
-    amount: -15.99,
+    amount: -199,
     status: 'completed' as const,
     description: 'Subscription',
     paymentMethod: 'Credit Card',
-    reference: 'REF-003',
+    reference: 'REF-ZA-003',
   },
 ]
 
@@ -48,9 +50,9 @@ describe('dashboardMetrics', () => {
       new Date('2026-03-30'),
     )
 
-    expect(summary.monthlyIncome).toBe(5000)
+    expect(summary.monthlyIncome).toBe(50000)
     expect(summary.monthlyExpenses).toBe(100)
-    expect(summary.currentBalance).toBe(4884.01)
+    expect(summary.transactionsThisMonth).toBe(2)
   })
 
   it('calculates monthly spending', () => {
@@ -58,10 +60,24 @@ describe('dashboardMetrics', () => {
     expect(monthly.length).toBeGreaterThan(0)
   })
 
+  it('calculates income vs expenses', () => {
+    const comparison = calculateIncomeVsExpenses(transactions)
+    expect(comparison.length).toBeGreaterThan(0)
+    expect(comparison[0]).toHaveProperty('income')
+    expect(comparison[0]).toHaveProperty('expenses')
+  })
+
+  it('calculates top merchants', () => {
+    const merchants = calculateTopMerchants(transactions)
+    expect(merchants[0]?.merchant).toBe('Showmax')
+  })
+
   it('returns full metrics object', () => {
     const metrics = dashboardMetrics(transactions)
     expect(metrics.summary).toBeDefined()
     expect(metrics.monthlySpending).toBeDefined()
     expect(metrics.categorySpending).toBeDefined()
+    expect(metrics.incomeVsExpenses).toBeDefined()
+    expect(metrics.topMerchants).toBeDefined()
   })
 })

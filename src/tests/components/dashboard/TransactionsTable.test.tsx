@@ -6,69 +6,69 @@ import { TransactionsTable } from '@/components/dashboard/TransactionsTable'
 const transactions = [
   {
     id: 'txn-001',
-    date: '2026-03-28',
+    date: '2026-06-30',
     merchant: 'Uber',
     category: 'Transport' as const,
-    amount: -24.5,
+    amount: -245.5,
     status: 'completed' as const,
-    description: 'Ride',
+    description: 'Ride to Sandton',
     paymentMethod: 'Credit Card',
-    reference: 'REF-001',
+    reference: 'REF-ZA-20260630-001',
   },
   {
     id: 'txn-002',
-    date: '2026-03-27',
-    merchant: 'Amazon',
+    date: '2026-06-28',
+    merchant: 'Takealot',
     category: 'Shopping' as const,
-    amount: -129.99,
+    amount: -1299.99,
     status: 'pending' as const,
-    description: 'Supplies',
+    description: 'Home office supplies',
     paymentMethod: 'Credit Card',
-    reference: 'REF-002',
+    reference: 'REF-ZA-20260628-002',
   },
   {
     id: 'txn-003',
-    date: '2026-03-26',
-    merchant: 'Netflix',
+    date: '2026-06-26',
+    merchant: 'Showmax',
     category: 'Entertainment' as const,
-    amount: -15.99,
+    amount: -99.0,
     status: 'completed' as const,
-    description: 'Subscription',
+    description: 'Monthly subscription',
     paymentMethod: 'Credit Card',
-    reference: 'REF-003',
+    reference: 'REF-ZA-20260626-003',
   },
   {
     id: 'txn-004',
-    date: '2026-03-25',
-    merchant: 'Starbucks',
+    date: '2026-06-25',
+    merchant: "Nando's",
     category: 'Food' as const,
-    amount: -12.45,
-    status: 'completed' as const,
-    description: 'Coffee',
-    paymentMethod: 'Debit Card',
-    reference: 'REF-004',
-  },
-  {
-    id: 'txn-005',
-    date: '2026-03-24',
-    merchant: 'Target',
-    category: 'Shopping' as const,
-    amount: -67.88,
-    status: 'failed' as const,
-    description: 'Household',
-    paymentMethod: 'Credit Card',
-    reference: 'REF-005',
-  },
-  {
-    id: 'txn-006',
-    date: '2026-03-23',
-    merchant: 'Chipotle',
-    category: 'Food' as const,
-    amount: -18.75,
+    amount: -124.45,
     status: 'completed' as const,
     description: 'Lunch',
     paymentMethod: 'Debit Card',
-    reference: 'REF-006',
+    reference: 'REF-ZA-20260625-004',
+  },
+  {
+    id: 'txn-005',
+    date: '2026-06-24',
+    merchant: 'Pick n Pay',
+    category: 'Shopping' as const,
+    amount: -678.88,
+    status: 'failed' as const,
+    description: 'Household items',
+    paymentMethod: 'Credit Card',
+    reference: 'REF-ZA-20260624-005',
+  },
+  {
+    id: 'txn-006',
+    date: '2026-06-22',
+    merchant: 'Steers',
+    category: 'Food' as const,
+    amount: -187.75,
+    status: 'completed' as const,
+    description: 'Dinner',
+    paymentMethod: 'Debit Card',
+    reference: 'REF-ZA-20260622-006',
   },
 ]
 
@@ -82,7 +82,7 @@ describe('TransactionsTable', () => {
     )
 
     expect(screen.getByText('Uber')).toBeInTheDocument()
-    expect(screen.getByText('Amazon')).toBeInTheDocument()
+    expect(screen.getByText('Takealot')).toBeInTheDocument()
   })
 
   it('supports pagination', async () => {
@@ -96,11 +96,11 @@ describe('TransactionsTable', () => {
     )
 
     expect(screen.getByText('Uber')).toBeInTheDocument()
-    expect(screen.queryByText('Chipotle')).not.toBeInTheDocument()
+    expect(screen.queryByText('Steers')).not.toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: /next page/i }))
 
-    expect(screen.getByText('Chipotle')).toBeInTheDocument()
+    expect(screen.getByText('Steers')).toBeInTheDocument()
   })
 
   it('supports sorting by merchant', async () => {
@@ -115,7 +115,7 @@ describe('TransactionsTable', () => {
 
     await user.click(screen.getByRole('button', { name: /merchant/i }))
 
-    const merchants = screen.getAllByRole('cell', { name: /uber|amazon|netflix/i })
+    const merchants = screen.getAllByRole('cell', { name: /uber|takealot|showmax/i })
     expect(merchants.length).toBeGreaterThan(0)
   })
 

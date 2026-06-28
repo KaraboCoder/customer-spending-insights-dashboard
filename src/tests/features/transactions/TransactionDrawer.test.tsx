@@ -1,32 +1,33 @@
-import { render, screen } from '@testing-library/react'
+import { screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { TransactionDrawer } from '@/features/transactions/TransactionDrawer'
-
-const transaction = {
-  id: 'txn-001',
-  date: '2026-03-28',
-  merchant: 'Uber',
-  category: 'Transport' as const,
-  amount: -24.5,
-  status: 'completed' as const,
-  description: 'Ride to downtown',
-  paymentMethod: 'Credit Card',
-  reference: 'REF-001',
-}
+import { renderWithProviders } from '@/tests/test-utils'
 
 describe('TransactionDrawer', () => {
-  it('renders transaction details when open', () => {
-    render(
+  it('renders transaction details when open', async () => {
+    renderWithProviders(
       <TransactionDrawer
         open
-        transaction={transaction}
+        transactionId="txn-001"
         onClose={() => undefined}
       />,
     )
 
-    expect(screen.getByText('Transaction Details')).toBeInTheDocument()
-    expect(screen.getByText('Uber')).toBeInTheDocument()
-    expect(screen.getByText('Ride to downtown')).toBeInTheDocument()
-    expect(screen.getByText('REF-001')).toBeInTheDocument()
+    expect(await screen.findByText('Transaction Details')).toBeInTheDocument()
+    expect(await screen.findByText('Checkers')).toBeInTheDocument()
+    expect(await screen.findByText('Weekly groceries')).toBeInTheDocument()
+    expect(await screen.findByText('REF-ZA-20260630-001')).toBeInTheDocument()
+  })
+
+  it('shows loading state initially', () => {
+    renderWithProviders(
+      <TransactionDrawer
+        open
+        transactionId="txn-001"
+        onClose={() => undefined}
+      />,
+    )
+
+    expect(screen.getByText(/loading transaction details/i)).toBeInTheDocument()
   })
 })
