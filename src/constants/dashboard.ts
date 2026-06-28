@@ -1,0 +1,10 @@
+import {
+  TRANSACTION_CATEGORIES,
+  TRANSACTION_STATUSES,
+} from '@/types/transaction'
+
+export const CATEGORIES = TRANSACTION_CATEGORIES
+
+export const STATUSES = TRANSACTION_STATUSES
+
+export const MONTHLY_BUDGET = 3500
